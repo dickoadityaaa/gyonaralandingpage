@@ -8,7 +8,7 @@ import {
     X, Image, Quote, ChevronDown, ChevronUp, Mail, Phone, ExternalLink,
     LineChart, Sparkles, AlertTriangle, ShieldCheck, Send, ShoppingBasket, Trophy,
     Smartphone, Tablet, Monitor, Coffee, Briefcase, Store, ArrowRightLeft, MessageSquare,
-    Play, Video
+    Play, Video, Rocket
 } from 'lucide-react';
 
 const LandingPage = () => {
@@ -29,26 +29,24 @@ const LandingPage = () => {
     const [carouselIndices, setCarouselIndices] = useState({});
 
     // FOMO Progress Bar state
-    const [soldCount, setSoldCount] = useState(22);
+    const [soldCount, setSoldCount] = useState(0);
 
-    // Fetch sold count for FOMO Progress Bar
+    // Fetch early access count for FOMO Progress Bar
     useEffect(() => {
-        const fetchSoldCount = async () => {
+        const fetchEarlyAccessCount = async () => {
             try {
                 const { count, error } = await supabase
-                    .from('licenses')
-                    .select('*', { count: 'exact', head: true })
-                    .gte('created_at', '2026-02-25T00:00:00+07:00');
+                    .from('early_access')
+                    .select('*', { count: 'exact', head: true });
 
                 if (!error) {
-                    const total = 22 + (count || 0);
-                    setSoldCount(total > 100 ? 100 : total);
+                    setSoldCount(count > 10 ? 10 : (count || 0));
                 }
             } catch (err) {
-                console.error("Failed to fetch sold count:", err);
+                console.error("Failed to fetch early access count:", err);
             }
         };
-        fetchSoldCount();
+        fetchEarlyAccessCount();
     }, []);
 
     // Auto-looping effect for carousels
@@ -241,10 +239,6 @@ const LandingPage = () => {
         {
             question: "Apakah data saya aman?",
             answer: "Sangat aman. Data Anda dienkripsi dengan standar keamanan cloud tingkat tinggi. Kami juga melakukan backup berkala untuk memastikan data transaksi Anda tidak hilang."
-        },
-        {
-            question: "Bisakah saya upgrade dari Standard ke Pro?",
-            answer: "Tentu saja bisa kapanpun. Anda hanya perlu membayar selisih harganya saja. Data Anda tidak akan hilang saat upgrade."
         }
     ];
 
@@ -434,10 +428,10 @@ const LandingPage = () => {
                             <div className="flex flex-wrap gap-4">
                                 <button
                                     onClick={scrollToPricing}
-                                    className="px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-2xl transition-all shadow-lg shadow-indigo-500/30 btn-glow flex items-center gap-2"
+                                    className="px-8 py-4 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-2xl transition-all shadow-lg shadow-purple-500/30 btn-glow flex items-center gap-2"
                                 >
-                                    Lihat Harga
-                                    <ArrowRight className="w-5 h-5" />
+                                    Daftar Early Access
+                                    <Rocket className="w-5 h-5" />
                                 </button>
                                 <button
                                     onClick={scrollToFeatures}
@@ -897,136 +891,56 @@ const LandingPage = () => {
                 <div className="max-w-7xl mx-auto px-6">
                     <div className="text-center mb-16 fade-section opacity-0 translate-y-8">
                         <h2 className="text-3xl lg:text-4xl font-bold mb-4">
-                            Investasi untuk <span className="text-gradient">Pelanggan Setia</span>
+                            Jadilah Yang Pertama Merasakan <span className="text-gradient">Gyonara CRM</span>
                         </h2>
-                        <p className="text-slate-400 text-lg">Sekali bayar. Akses selamanya. Tanpa biaya bulanan.</p>
+                        <p className="text-slate-400 text-lg">Daftarkan diri Anda sekarang untuk mendapatkan Early Access dan penawaran eksklusif saat launching.</p>
                     </div>
 
                     {/* --- FOMO PROGRESS BAR START --- */}
                     <div className="max-w-md mx-auto mb-12 fade-section opacity-0 translate-y-8">
                         <div className="animate-pulse">
                             <div className="text-center mb-2">
-                                <span className="font-bold text-red-400 text-sm">🔥 Sisa Kuota Early Bird: {soldCount}/100 Orang Pertama</span>
+                                <span className="font-bold text-red-400 text-sm">🔥 Early Access dibuka untuk 10 pendaftar pertama! ({soldCount}/10 terdaftar)</span>
                             </div>
                             <div className="w-full bg-gray-700 rounded-full h-3">
                                 <div
-                                    className="bg-gradient-to-r from-red-500 to-orange-500 h-3 rounded-full transition-all duration-1000"
-                                    style={{ width: `${soldCount}%` }}
+                                    className="bg-gradient-to-r from-purple-500 to-pink-500 h-3 rounded-full transition-all duration-1000"
+                                    style={{ width: `${(soldCount / 10) * 100}%` }}
                                 ></div>
                             </div>
                         </div>
                     </div>
                     {/* --- FOMO PROGRESS BAR END --- */}
 
-                    <div className="grid lg:grid-cols-2 gap-8 items-stretch max-w-4xl mx-auto fade-section opacity-0 translate-y-8">
+                    <div className="max-w-xl mx-auto fade-section opacity-0 translate-y-8">
 
-                        {/* STANDARD TIER - BEST SELLER */}
-                        <div className="card-hover glass-card rounded-3xl relative flex flex-col border-2 border-indigo-500/50 shadow-xl shadow-indigo-500/10">
+                        {/* EARLY ACCESS CARD */}
+                        <div className="card-hover glass-card rounded-3xl relative flex flex-col border-2 border-purple-500/50 shadow-xl shadow-purple-500/10">
                             <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
-                                <span className="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-sm font-bold rounded-full flex items-center gap-1 shadow-lg">
-                                    <Star className="w-4 h-4" />
-                                    PALING LARIS
+                                <span className="px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-sm font-bold rounded-full flex items-center gap-1 shadow-lg">
+                                    <Rocket className="w-4 h-4" />
+                                    EARLY ACCESS
                                 </span>
                             </div>
 
                             <div className="p-8 flex-1 flex flex-col pt-10">
-                                <span className="px-3 py-1 bg-indigo-500/20 text-indigo-300 text-sm font-medium rounded-full w-fit mb-4">
-                                    Operasional Lengkap
-                                </span>
-                                <h3 className="text-2xl font-bold mb-2">STANDARD</h3>
-                                <p className="text-slate-400 mb-6 flex-grow-0">
-                                    Siap jualan! Solusi lengkap untuk operasional harian.
-                                </p>
-
-                                <ul className="space-y-3 mb-8 flex-1">
-                                    <li className="flex items-start gap-3">
-                                        <Check className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
-                                        <span className="text-slate-300">✅ Semua Fitur Basic</span>
-                                    </li>
-                                    <li className="flex items-start gap-3">
-                                        <Check className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
-                                        <span className="font-semibold text-green-400">POS Kasir + Cetak Struk</span>
-                                    </li>
-                                    <li className="flex items-start gap-3">
-                                        <Check className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
-                                        <span className="text-slate-300">Laporan Laba Rugi & Expense</span>
-                                    </li>
-                                    <li className="flex items-start gap-3">
-                                        <Check className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
-                                        <span className="text-slate-300">Manajemen Staff/Karyawan</span>
-                                    </li>
-                                    <li className="flex items-start gap-3">
-                                        <Check className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
-                                        <span className="text-slate-300">CRM Kanban Pipeline</span>
-                                    </li>
-                                    <li className="flex items-start gap-3 text-slate-500">
-                                        <X className="w-5 h-5 text-red-500/50 flex-shrink-0 mt-0.5" />
-                                        <span className="line-through">AI Automation</span>
-                                    </li>
-                                    <li className="flex items-start gap-3 text-slate-500">
-                                        <X className="w-5 h-5 text-red-500/50 flex-shrink-0 mt-0.5" />
-                                        <span className="line-through">IGRIS AI Assistant</span>
-                                    </li>
-                                    <li className="flex items-start gap-3 text-slate-500">
-                                        <X className="w-5 h-5 text-red-500/50 flex-shrink-0 mt-0.5" />
-                                        <span className="line-through">Analitik Detail dan Analitik Sales</span>
-                                    </li>
-                                    <li className="flex items-start gap-3 text-slate-500">
-                                        <X className="w-5 h-5 text-red-500/50 flex-shrink-0 mt-0.5" />
-                                        <span className="line-through">QR Code Self-Service</span>
-                                    </li>
-                                    <li className="flex items-start gap-3 text-slate-500">
-                                        <X className="w-5 h-5 text-red-500/50 flex-shrink-0 mt-0.5" />
-                                        <span className="line-through">Gratis Template Database CRM</span>
-                                    </li>
-                                </ul>
-
-                                <div className="mt-auto pt-6 border-t border-indigo-500/30">
-                                    <div className="mb-4">
-                                        <div className="inline-block animate-pulse bg-red-500 text-white font-bold px-3 py-1 rounded-full text-xs mb-2">🔥 EARLY BIRD</div>
-                                        <span className="text-lg text-slate-500 line-through block">Rp 4.499.000</span>
-                                        <span className="text-4xl font-extrabold text-indigo-400">Rp 1.999.000</span>
-                                        <span className="text-slate-500 ml-2">sekali bayar</span>
-                                    </div>
-                                    <button
-                                        onClick={() => navigate('/checkout?tier=Standard')}
-                                        className="block w-full py-4 bg-indigo-600 hover:bg-indigo-500 text-white text-center font-bold rounded-xl transition-all shadow-lg shadow-indigo-500/30 btn-glow"
-                                    >
-                                        Beli Standard
-                                    </button>
-                                    <button
-                                        onClick={() => openDetailModal('standard')}
-                                        className="w-full mt-3 py-3 bg-indigo-900/30 hover:bg-indigo-800/50 border border-indigo-500/40 hover:border-indigo-400 text-indigo-300 hover:text-white text-sm font-medium rounded-xl transition-all flex items-center justify-center gap-2"
-                                    >
-                                        <Image className="w-4 h-4" />
-                                        Lihat Detail Visual & Fitur
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* PRO TIER */}
-                        <div className="card-hover glass-card rounded-3xl flex flex-col border border-purple-500/30 relative">
-                            <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
-                                <span className="px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-sm font-bold rounded-full flex items-center gap-1 shadow-lg">
-                                    <Crown className="w-4 h-4" />
-                                    BEST VALUE
-                                </span>
-                            </div>
-                            <div className="p-8 flex-1 flex flex-col">
                                 <span className="px-3 py-1 bg-purple-500/20 text-purple-300 text-sm font-medium rounded-full w-fit mb-4 flex items-center gap-1">
                                     <Crown className="w-4 h-4" />
-                                    Business Owner
+                                    All-in-One CRM & POS
                                 </span>
-                                <h3 className="text-2xl font-bold mb-2">PRO</h3>
+                                <h3 className="text-2xl font-bold mb-2">Gyonara CRM</h3>
                                 <p className="text-slate-400 mb-6 flex-grow-0">
-                                    Kendali penuh dengan Analisa AI canggih.
+                                    Kendali penuh bisnis Anda dengan semua fitur premium.
                                 </p>
 
                                 <ul className="space-y-3 mb-8 flex-1">
                                     <li className="flex items-start gap-3">
                                         <Check className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
                                         <span className="font-bold text-purple-400">🔓 AKSES TOTAL (ALL UNLOCKED)</span>
+                                    </li>
+                                    <li className="flex items-start gap-3">
+                                        <Check className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
+                                        <span className="text-slate-300">Smart POS Kasir + Cetak Struk</span>
                                     </li>
                                     <li className="flex items-start gap-3">
                                         <Check className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
@@ -1042,23 +956,19 @@ const LandingPage = () => {
                                     </li>
                                     <li className="flex items-start gap-3">
                                         <Check className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
-                                        <span className="text-slate-300">CRM Loyalty & Campaign</span>
+                                        <span className="text-slate-300">CRM Loyalty, Campaign & Pipeline</span>
                                     </li>
                                     <li className="flex items-start gap-3">
                                         <Check className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
-                                        <span className="text-slate-300">Gratis Template Database CRM</span>
-                                    </li>
-                                    <li className="flex items-start gap-3">
-                                        <Check className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
-                                        <span className="text-slate-300">AI Automation</span>
-                                    </li>
-                                    <li className="flex items-start gap-3">
-                                        <Check className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
-                                        <span className="text-slate-300">IGRIS AI Assistant</span>
+                                        <span className="text-slate-300">AI Automation & IGRIS AI Assistant</span>
                                     </li>
                                     <li className="flex items-start gap-3">
                                         <Check className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
                                         <span className="text-slate-300">QR Code Self-Service</span>
+                                    </li>
+                                    <li className="flex items-start gap-3">
+                                        <Check className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
+                                        <span className="text-slate-300">Gratis Template Database CRM</span>
                                     </li>
                                     <li className="flex items-start gap-3">
                                         <Award className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
@@ -1067,18 +977,16 @@ const LandingPage = () => {
                                 </ul>
 
                                 <div className="mt-auto pt-6 border-t border-purple-500/30">
-                                    <div className="mb-4">
-                                        <div className="inline-block animate-pulse bg-red-500 text-white font-bold px-3 py-1 rounded-full text-xs mb-2">🔥 EARLY BIRD</div>
-                                        <span className="text-lg text-slate-500 line-through block">Rp 5.000.000</span>
-                                        <span className="text-4xl font-extrabold text-purple-400">Rp 2.499.000</span>
-                                        <span className="text-slate-500 ml-2">sekali bayar</span>
+                                    <div className="mb-4 text-center">
+                                        <span className="text-lg text-purple-300 font-medium">Harga spesial untuk Early Access Member</span>
                                     </div>
                                     <button
-                                        onClick={() => navigate('/checkout?tier=Pro')}
-                                        className="block w-full py-4 bg-purple-600 hover:bg-purple-500 text-white text-center font-bold rounded-xl transition-all shadow-lg shadow-purple-500/30"
+                                        onClick={() => navigate('/early-access')}
+                                        className="block w-full py-4 bg-purple-600 hover:bg-purple-500 text-white text-center font-bold rounded-xl transition-all shadow-lg shadow-purple-500/30 btn-glow"
                                     >
-                                        Beli Pro
+                                        🚀 Daftar Early Access
                                     </button>
+                                    <p className="text-center text-slate-500 text-sm mt-3">🔒 Kuota terbatas. Data Anda 100% aman.</p>
                                     <button
                                         onClick={() => openDetailModal('pro')}
                                         className="w-full mt-3 py-3 bg-purple-900/30 hover:bg-purple-800/50 border border-purple-500/40 hover:border-purple-400 text-purple-300 hover:text-white text-sm font-medium rounded-xl transition-all flex items-center justify-center gap-2"
@@ -1262,7 +1170,7 @@ const LandingPage = () => {
             </section>
 
             {/* ============ UPGRADE BANNER ============ */}
-            <section className="py-16 bg-gradient-to-r from-indigo-900 via-purple-900 to-indigo-900 fade-section opacity-0 translate-y-8">
+            <section style={{ display: 'none' }} className="py-16 bg-gradient-to-r from-indigo-900 via-purple-900 to-indigo-900 fade-section opacity-0 translate-y-8">
                 <div className="max-w-4xl mx-auto px-6 text-center">
                     <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full text-white/80 text-sm font-medium mb-6">
                         <TrendingUp className="w-4 h-4" />
@@ -1327,7 +1235,7 @@ const LandingPage = () => {
                                 <li>
                                     <button onClick={scrollToPricing} className="text-slate-400 hover:text-indigo-400 transition-colors text-sm flex items-center gap-2">
                                         <ExternalLink className="w-4 h-4" />
-                                        Harga & Paket
+                                        Early Access
                                     </button>
                                 </li>
                                 <li>
@@ -1550,21 +1458,15 @@ const LandingPage = () => {
 
                         {/* Modal Footer */}
                         <div className="sticky bottom-0 bg-slate-900/95 backdrop-blur-xl border-t border-slate-700 p-6">
-                            <a
-                                href={
-                                    selectedTier === 'basic' ? 'http://lynk.id/digitalcorner23/kdmg3p49ykzy' :
-                                        selectedTier === 'standard' ? 'http://lynk.id/digitalcorner23/78v2g5320070' :
-                                            'http://lynk.id/digitalcorner23/44p9jr84jedr'
-                                }
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={`block w-full py-4 text-center font-bold rounded-xl transition-all ${selectedTier === 'basic' ? 'bg-slate-700 hover:bg-slate-600' :
-                                    selectedTier === 'standard' ? 'bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-500/30' :
-                                        'bg-purple-600 hover:bg-purple-500 shadow-lg shadow-purple-500/30'
-                                    } text-white`}
+                            <button
+                                onClick={() => {
+                                    closeDetailModal();
+                                    navigate('/early-access');
+                                }}
+                                className="block w-full py-4 text-center font-bold rounded-xl transition-all bg-purple-600 hover:bg-purple-500 shadow-lg shadow-purple-500/30 text-white"
                             >
-                                Beli {tierData[selectedTier].title} Sekarang
-                            </a>
+                                🚀 Daftar Early Access Sekarang
+                            </button>
                         </div>
                     </div>
                 </div>
